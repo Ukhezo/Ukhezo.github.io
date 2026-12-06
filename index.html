@@ -44,15 +44,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;font-size:19px}
 @media(max-width:480px){.brand .mid{display:none}}
 .brand .mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-size:13px;font-weight:700;background:var(--grad);color:#0b0f1a}
-.links{display:flex;gap:26px;list-style:none}
-.links a{color:var(--muted);font-family:var(--head);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s}
+.links{display:flex;gap:20px;list-style:none}
+.brand{white-space:nowrap}
+.links a{color:var(--muted);font-family:var(--head);font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
 .links a:hover,.links a.active{color:var(--cyan)}
 .links a.cvlink{color:var(--cyan);border:1px solid var(--cyan);border-radius:6px;padding:6px 12px}
 .links a.cvlink:hover{background:var(--cyan);color:#0b0f1a}
 @media(max-width:900px){.links a.cvlink{border:none;padding:14px 4%}}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:38px;color:var(--text);cursor:pointer}
 .burger span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto}
-@media(max-width:900px){
+@media(max-width:1240px){
   .burger{display:block}
   .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,15,26,.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s}
   .links.open{max-height:420px}
@@ -144,6 +145,20 @@ section{padding:90px 0}
   .t-item:nth-child(odd)::before,.t-item:nth-child(even)::before{left:2px;right:auto}
 }
 
+.ach-link{margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.18);font-size:16px}
+.ach-link a{font-weight:700}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.award{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;text-align:center;transition:.3s}
+.award:hover{border-color:var(--cyan);box-shadow:0 0 30px rgba(34,211,238,.15);transform:translateY(-4px)}
+.ring{--p:0;width:130px;height:130px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--cyan) 0%,var(--violet) calc(var(--p)*1%),#1f2a40 0)}
+.ring span{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:28px;color:var(--text)}
+.a-code{font-family:var(--head);font-size:13px;letter-spacing:3px;color:var(--cyan);margin-bottom:6px}
+.award h3{font-family:var(--head);font-size:16px;letter-spacing:1px;text-transform:uppercase;line-height:1.35;margin-bottom:10px}
+.award p{color:#cbd5e1;font-size:16px}
+.award-wide{margin-top:24px;background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(168,85,247,.08));border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:center;font-size:17px}
+.award-wide .aw-ic{font-size:26px}
+@media(max-width:900px){.awards{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
 /* SKILLS */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
 .s-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
@@ -235,6 +250,7 @@ footer .name{font-family:var(--head);letter-spacing:3px;font-size:15px;margin-bo
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -355,14 +371,7 @@ footer .name{font-family:var(--head);letter-spacing:3px;font-size:15px;margin-bo
         <h3>Bachelor of Science in Computing</h3>
         <div class="org">University of South Africa (UNISA)</div>
         <p>First year. Modules include Introduction to Programming I &amp; II (C++), Theoretical Computer Science, Computer Systems, Computer Networks, Visual Programming, Human-Computer Interaction, Business Information Systems, Linear Algebra and Statistics.</p>
-        <div class="ach">
-          <div class="ach-title">Achievements · 2026</div>
-          <ul class="ach-list">
-            <li><div><span class="ach-code">STA1610</span><span class="ach-name">Introduction to Statistics</span></div><span class="ach-score">100%</span></li>
-            <li><div><span class="ach-code">COS1521</span><span class="ach-name">Computer Systems: Fundamental Concepts</span></div><span class="ach-score">95%</span></li>
-            <li><div><span class="ach-code">COS1511</span><span class="ach-name">Introduction to Programming I (C++)</span></div><span class="ach-score">82%</span></li>
-          </ul>
-        </div>
+        <p class="ach-link">🏆 2026 results: STA1610 100%, COS1521 95%, COS1511 82%. <a href="#achievements">See Achievements</a></p>
       </div></div>
       <div class="t-item reveal"><div class="t-card">
         <div class="date">JULY 2025</div>
@@ -388,6 +397,37 @@ footer .name{font-family:var(--head);letter-spacing:3px;font-size:15px;margin-bo
         <div class="org">Umvoti High School</div>
         <p>Grade 12.</p>
       </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2 class="sec-title">Academic <span class="grad">Achievements</span></h2>
+    <p class="sec-sub">UNISA BSc Computing · 2026 module results</p>
+    <div class="awards">
+      <div class="award reveal">
+        <div class="ring" style="--p:100"><span>100%</span></div>
+        <div class="a-code">STA1610</div>
+        <h3>Introduction to Statistics</h3>
+        <p>Descriptive statistics, probability and data interpretation, the foundation for my data analysis work.</p>
+      </div>
+      <div class="award reveal">
+        <div class="ring" style="--p:95"><span>95%</span></div>
+        <div class="a-code">COS1521</div>
+        <h3>Computer Systems: Fundamental Concepts</h3>
+        <p>How computers work inside: number systems, logic, hardware, memory and operating systems.</p>
+      </div>
+      <div class="award reveal">
+        <div class="ring" style="--p:82"><span>82%</span></div>
+        <div class="a-code">COS1511</div>
+        <h3>Introduction to Programming I</h3>
+        <p>Programming fundamentals in C++: variables, control structures, functions and problem solving.</p>
+      </div>
+    </div>
+    <div class="award-wide reveal">
+      <span class="aw-ic">🏅</span>
+      <div><b>Certificate in Full Stack Development</b> · FNB App Academy, issued by IT Varsity (32 credits) · July 2025</div>
     </div>
   </div>
 </section>
